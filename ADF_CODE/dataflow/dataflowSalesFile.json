@@ -1,0 +1,97 @@
+{
+	"name": "dataflowSalesFile",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "Source_SalesFile",
+						"type": "DatasetReference"
+					},
+					"name": "SourceSalesFile"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "Sink_Transformed_SalesFile",
+						"type": "DatasetReference"
+					},
+					"name": "SinkTransformedSalesFile"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SelectWantedColumnsOnly"
+				},
+				{
+					"name": "FilterInvoiceNo"
+				},
+				{
+					"name": "SplitCountryWise"
+				},
+				{
+					"name": "AggregateTotalSalesGroupByInvoiceNo"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          InvoiceNo as integer,",
+				"          StockCode as integer,",
+				"          Description as string,",
+				"          Quantity as integer,",
+				"          InvoiceDate as date,",
+				"          UnitPrice as float,",
+				"          CustomerID as integer,",
+				"          Country as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> SourceSalesFile",
+				"SourceSalesFile select(mapColumn(",
+				"          InvoiceNo,",
+				"          Description,",
+				"          Quantity,",
+				"          UnitPrice,",
+				"          CustomerID,",
+				"          Country",
+				"     ),",
+				"     partitionBy('hash', 1),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SelectWantedColumnsOnly",
+				"SelectWantedColumnsOnly filter(InvoiceNo != 537669,",
+				"     partitionBy('hash', 1)) ~> FilterInvoiceNo",
+				"FilterInvoiceNo split(Country == 'United Kingdom',",
+				"     Country == 'Australia',",
+				"     Country == 'Germany',",
+				"     disjoint: false,",
+				"     partitionBy('hash', 1)) ~> SplitCountryWise@(UK, Australia, Germany, Others)",
+				"SplitCountryWise@UK aggregate(groupBy(InvoiceNo),",
+				"     Total_sales_Amount = sum(toInteger(Quantity) * toInteger(UnitPrice)),",
+				"     partitionBy('hash', 1)) ~> AggregateTotalSalesGroupByInvoiceNo",
+				"AggregateTotalSalesGroupByInvoiceNo sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          customer_key as string,",
+				"          customer_id as string,",
+				"          first_name as string,",
+				"          last_name as string,",
+				"          gender as string,",
+				"          email as string,",
+				"          phone as string,",
+				"          country as string,",
+				"          state as string,",
+				"          city as string,",
+				"          join_date as string",
+				"     ),",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> SinkTransformedSalesFile"
+			]
+		}
+	}
+}

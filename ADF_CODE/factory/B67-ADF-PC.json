@@ -1,0 +1,16 @@
+{
+	"name": "B67-ADF-PC",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "polandcentral",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "a08104db-fd02-47e3-8da2-302f5071d9b2",
+		"tenantId": "8c60bc14-485f-4b27-9baa-e9963ce222d7"
+	}
+}

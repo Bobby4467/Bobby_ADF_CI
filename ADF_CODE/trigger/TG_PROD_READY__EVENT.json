@@ -1,0 +1,24 @@
+{
+	"name": "TG_PROD_READY__EVENT",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Stopped",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "6_PL_EXECUTE_PIPELINES_ONE_BY_ONE",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/source-container/blobs/employees.csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/d679e321-cb9f-4c97-b23d-e806d12673a8/resourceGroups/ADE-RG-PC/providers/Microsoft.Storage/storageAccounts/b67datalakestorage",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

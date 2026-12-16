@@ -1,0 +1,16 @@
+{
+	"name": "MySqlTable",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_MYSQLDB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MySqlTable",
+		"schema": [],
+		"typeProperties": {
+			"tableName": "`dim_product`"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

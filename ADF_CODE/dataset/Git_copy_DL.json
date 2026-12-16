@@ -1,0 +1,23 @@
+{
+	"name": "Git_copy_DL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_GITHUB",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "Bobby4467/ADF/refs/heads/main/dim_customer_500.csv"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

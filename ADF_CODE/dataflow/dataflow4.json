@@ -1,0 +1,63 @@
+{
+	"name": "dataflow4",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "SRC_SCD",
+						"type": "DatasetReference"
+					},
+					"name": "sourceSCD"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "DES_AZSAQLDB",
+						"type": "DatasetReference"
+					},
+					"name": "sinkSCDSQLDB"
+				}
+			],
+			"transformations": [
+				{
+					"name": "alterRowSCD"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          Employee_ID as string,",
+				"          First_Name as string,",
+				"          Salary as string,",
+				"          Location as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     partitionBy('hash', 1)) ~> sourceSCD",
+				"sourceSCD alterRow(upsertIf(1==1),",
+				"     partitionBy('hash', 1)) ~> alterRowSCD",
+				"alterRowSCD sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          Employee_ID as integer,",
+				"          First_Name as string,",
+				"          Salary as integer,",
+				"          Location as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:false,",
+				"     updateable:false,",
+				"     upsertable:true,",
+				"     keys:['Employee_ID'],",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     partitionBy('hash', 1)) ~> sinkSCDSQLDB"
+			]
+		}
+	}
+}
