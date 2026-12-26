@@ -1,0 +1,26 @@
+{
+	"name": "AzureSqlTable15",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AZ_SQLDB",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_s": {
+				"type": "string"
+			},
+			"p_t": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().p_s",
+				"type": "Expression"
+			}
+		}
+	}
+}
