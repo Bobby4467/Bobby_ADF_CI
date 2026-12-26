@@ -53,7 +53,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "@select Order_Id, First_Name, Inserted_Date from dbo.orders where Inserted_Date > '@{activity('LookupInc').output.firstRow.max_inserted_date}'",
+							"value": "select Order_Id, First_Name, Inserted_Date from dbo.orders where Inserted_Date > '@{activity('LookupInc').output.firstRow.max_inserted_date}'\n\n ",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
